@@ -1,7 +1,0 @@
-//At first, the express file is imported, either using require("express) or import express from express
-//the imported file in stored in a variable
-
-//A port number is assigned and then it is called by a call back function
-app.listen(3000, function(){
-    console.log("Server has started at port 3000)
-})

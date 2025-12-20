@@ -1,10 +1,14 @@
+//file imports
 const express = require("express")
 const dbConnection = require("./database/connection")
 const User = require("./models/userModel")
 const Blog = require("./models/blogModel")
 const app = express()
+const bcrypt = require("bcrypt")
 
+//main work here
 dbConnection()
+app.use(express.json())
 
 app.get("/", function(request, response){
     response.json({
@@ -33,6 +37,41 @@ app.get("/fetch-blog", async function(request, response){
     const blog = await Blog.find()
     response.json({
         blog : blog
+    })
+})
+
+//Recieve data from user table
+app.post("/register", async function(request, response){
+    const name = request.body.name
+    const email = request.body.email
+    const password = request.body.password
+    // const id = request.body._id
+
+    //const {name, email, password} = request.body
+    // console.log(name, email, password)
+    await User.create({
+        name : name,
+        email : email,
+        password : bcrypt.hashSync(password, 10)
+    })
+    response.json({
+        message : "User registered successfully!!!"
+    })
+})
+
+// app.delete("/delete/:id", async function(request, response){
+//     const id = request.params.id
+//     await User.findByIdAndDelete(id)
+//     response.json({
+//         message : "User with that ID deleted successfully!!!"
+//     })
+// })
+
+app.delete("/delete", async function(request, response){
+    const id = request.body.id
+    await User.findByIdAndDelete(id)
+    response.json({
+        message : "User with that ID is deleted successfully!!!"
     })
 })
 app.listen(3000, function(){
